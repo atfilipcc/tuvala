@@ -1,0 +1,225 @@
+@import "tailwindcss";
+
+:root {
+  /* Romantic floral palette */
+  --background: #1a1614;
+  --background-secondary: #242120;
+  --foreground: #E3DBD3;
+  --foreground-muted: #b8b0a8;
+  --accent: #9D7982;
+  --accent-hover: #733236;
+  --border: #3d3835;
+  --border-hover: #524b47;
+  --card: #2a2523;
+  --card-hover: #332e2b;
+  --success: #9CB2A5;
+  --error: #733236;
+  
+  /* Extended palette */
+  --sage: #9CB2A5;
+  --dusty-blue: #8BA4B3;
+  --lavender: #C8B7C9;
+  --dusty-rose: #9D7982;
+  --burgundy: #733236;
+  --cream: #E3DBD3;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-sage: var(--sage);
+  --color-dusty-blue: var(--dusty-blue);
+  --color-lavender: var(--lavender);
+  --color-dusty-rose: var(--dusty-rose);
+  --color-burgundy: var(--burgundy);
+  --color-cream: var(--cream);
+  --font-sans: var(--font-cormorant);
+  --font-display: var(--font-playfair);
+}
+
+/* Light mode - soft cream aesthetic */
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #faf8f6;
+    --background-secondary: #E3DBD3;
+    --foreground: #2d2926;
+    --foreground-muted: #5c5550;
+    --accent: #9D7982;
+    --accent-hover: #733236;
+    --border: #d4ccc4;
+    --border-hover: #c4bab2;
+    --card: #ffffff;
+    --card-hover: #f5f2ef;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans, "Cormorant Garamond", Georgia, serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dusty-rose);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--burgundy);
+}
+
+/* Image reveal animation */
+@keyframes imageReveal {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.image-reveal {
+  animation: imageReveal 0.8s ease-out forwards;
+}
+
+/* Stagger animation delay utility classes */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Page transition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Lightbox overlay */
+.lightbox-overlay {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Rich text content styling */
+.prose {
+  max-width: 65ch;
+}
+
+.prose h2 {
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: var(--cream);
+}
+
+.prose h3 {
+  font-family: var(--font-display, "Playfair Display", Georgia, serif);
+  font-weight: 500;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose p {
+  margin-bottom: 1.25rem;
+  line-height: 1.8;
+}
+
+.prose blockquote {
+  border-left: 3px solid var(--dusty-rose);
+  padding-left: 1.5rem;
+  font-style: italic;
+  color: var(--foreground-muted);
+}
+
+.prose a {
+  color: var(--dusty-rose);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose a:hover {
+  color: var(--burgundy);
+}
+
+/* Hero gradient overlay - warm romantic tones */
+.hero-gradient {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(26, 22, 20, 0.4) 50%,
+    rgba(26, 22, 20, 0.95) 100%
+  );
+}
+
+/* Gallery grid patterns */
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+.masonry-grid > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+
+/* Decorative flourish */
+.flourish::before {
+  content: '✿';
+  color: var(--dusty-rose);
+  margin-right: 0.5rem;
+}
+
+.flourish::after {
+  content: '✿';
+  color: var(--dusty-rose);
+  margin-left: 0.5rem;
+}
